@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serviços & Portfólio | Liriel Costa – Nail Artist SP</title>
+  <meta name="description" content="Conheça os serviços de Liriel Costa: 
+  , extensões, nail art, pedicure e muito mais em Itaim Paulista – São Paulo. Portfólio completo com designs exclusivos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── SERVICES PAGE ── */
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 10rem 1.5rem 5rem;
+      background: linear-gradient(160deg, var(--deep-purple) 0%, var(--vibrant-purple) 60%, var(--bright-purple) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -30%; right: -15%;
+      width: 50%; height: 130%;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%; left: -10%;
+      width: 40%; height: 100%;
+      background: rgba(255,255,255,0.03);
+      border-radius: 50%;
+    }
+
+    .page-hero-inner { position: relative; z-index: 1; }
+
+    .page-hero .section-tag { color: var(--soft-lilac); }
+
+    .page-hero h1 {
+      color: var(--white);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+    }
+
+    .page-hero p {
+      color: rgba(255,255,255,0.8);
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .page-breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .page-breadcrumb a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .page-breadcrumb a:hover { color: var(--soft-lilac); }
+
+    /* SERVICES GRID */
+    .services-section { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid rgba(157,78,221,0.15);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(60,9,108,0.15);
+      border-color: var(--light-purple);
+    }
+
+    .service-card-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .service-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .service-card:hover .service-card-img img {
+      transform: scale(1.1);
+    }
+
+    .service-card-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(60,9,108,0.7) 100%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover .service-card-img-overlay { opacity: 1; }
+
+    .service-icon-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 44px; height: 44px;
+      background: var(--white);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 16px rgba(60,9,108,0.2);
+      z-index: 2;
+    }
+
+    .service-card-body { padding: 1.5rem; }
+
+    .service-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--deep-purple);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card-desc {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .service-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(157,78,221,0.1);
+    }
+
+    .service-price {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-from {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+    }
+
+    .price-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--vibrant-purple);
+    }
+
+    .service-duration {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: #888;
+    }
+
+    /* ADDONS */
+    .addons-section { background: var(--bg); }
+
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .addon-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      border: 1px solid rgba(157,78,221,0.12);
+      transition: all 0.35s ease;
+    }
+
+    .addon-card:hover {
+      border-color: var(--medium-purple);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(60,9,108,0.12);
+    }
+
+    .addon-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .addon-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--deep-purple);
+      margin-bottom: 0.4rem;
+    }
+
+    .addon-price {
+      font-size: 0.82rem;
+      color: var(--medium-purple);
+      font-weight: 600;
+    }
+
+    /* PORTFOLIO SECTION */
+    .portfolio-section { background: var(--white); }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      justify-content: center;
+    }
+
+    .filter-tab {
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: 2px solid rgba(157,78,221,0.25);
+      background: transparent;
+      color: var(--vibrant-purple);
+      transition: all 0.3s;
+    }
+
+    .filter-tab:hover,
+    .filter-tab.active {
+      background: var(--deep-purple);
+      border-color: var(--deep-purple);
+      color: var(--white);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+
+    .portfolio-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: zoom-in;
+    }
+
+    .portfolio-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .portfolio-item:hover img { transform: scale(1.08); }
+
+    .portfolio-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-card);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+
+    .portfolio-item:hover .portfolio-item-overlay { opacity: 1; }
+
+    .portfolio-item-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* FEATURED large item */
+    .portfolio-item.featured {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: unset;
+    }
+
+    /* PROCESS */
+    .process-section { background: var(--bg); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 12%;
+      width: 76%; height: 2px;
+      background: linear-gradient(90deg, var(--soft-lilac), var(--medium-purple), var(--soft-lilac));
+    }
+
+    .process-step { text-align: center; }
+
+    .step-num {
+      width: 72px; height: 72px;
+      background: var(--gradient-main);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0 auto 1.25rem;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 30px rgba(90,24,154,0.4);
+    }
+
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--deep-purple);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* ── PRICING SECTION ── */
+    .pricing-section { background: var(--bg); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+      margin-bottom: 2rem;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border: 2px solid rgba(157,78,221,0.15);
+      border-radius: 24px;
+      padding: 2rem 1.75rem;
+      position: relative;
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pricing-card:hover {
+      border-color: var(--light-purple);
+      box-shadow: 0 20px 60px rgba(60,9,108,0.12);
+      transform: translateY(-6px);
+    }
+
+    .pricing-card-featured {
+      background: var(--deep-purple);
+      border-color: var(--deep-purple);
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(60,9,108,0.3);
+    }
+
+    .pricing-card-featured:hover {
+      transform: translateY(-14px);
+      border-color: var(--medium-purple);
+    }
+
+    .pricing-featured-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--light-purple), var(--medium-purple));
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 1.1rem;
+      border-radius: 50px;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(90,24,154,0.4);
+    }
+
+    .pricing-card-header { text-align: center; }
+
+    .pricing-card-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .pricing-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--deep-purple);
+      margin-bottom: 0.3rem;
+    }
+
+    .pricing-card-featured .pricing-card-title { color: var(--white); }
+
+    .pricing-card-desc {
+      font-size: 0.82rem;
+      color: #999;
+      letter-spacing: 0.03em;
+    }
+
+    .pricing-card-featured .pricing-card-desc { color: rgba(255,255,255,0.6); }
+
+    .pricing-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      flex: 1;
+    }
+
+    .pricing-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(157,78,221,0.1);
+      gap: 0.5rem;
+    }
+
+    .pricing-card-featured .pricing-item {
+      border-bottom-color: rgba(255,255,255,0.1);
+    }
+
+    .pricing-item:last-child { border-bottom: none; }
+
+    .pricing-service {
+      font-size: 0.92rem;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .pricing-card-featured .pricing-service { color: rgba(255,255,255,0.85); }
+
+    .pricing-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--vibrant-purple);
+      white-space: nowrap;
+    }
+
+    .pricing-value small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+
+    .pricing-card-featured .pricing-value { color: var(--soft-lilac); }
+
+    .pricing-consult {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--medium-purple);
+      font-weight: 600;
+    }
+
+    .pricing-note {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: #aaa;
+      background: var(--bg);
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+    }
+
+    .pricing-cta-btn {
+      display: block;
+      text-align: center;
+      padding: 0.85rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, rgba(157,78,221,0.1), rgba(199,125,255,0.15));
+      color: var(--vibrant-purple);
+      border: 2px solid rgba(157,78,221,0.25);
+    }
+
+    .pricing-cta-btn:hover {
+      background: var(--gradient-main);
+      color: var(--white);
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(90,24,154,0.35);
+    }
+
+    .pricing-card-featured .pricing-cta-btn {
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .pricing-card-featured .pricing-cta-btn:hover {
+      background: var(--white);
+      color: var(--deep-purple);
+      border-color: var(--white);
+    }
+
+    .pricing-footer-note {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #888;
+      margin-top: 0.5rem;
+      padding: 1rem;
+      background: rgba(157,78,221,0.05);
+      border-radius: 12px;
+      border: 1px dashed rgba(157,78,221,0.2);
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto 2rem; }
+      .pricing-card-featured { transform: none; }
+      .pricing-card-featured:hover { transform: translateY(-6px); }
+    }
+
+    /* ── EXTENDED PRICING ROWS ── */
+    .pricing-extra-section { background: var(--white); }
+
+    .pricing-rows-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .pricing-row-card {
+      border: 2px solid rgba(157,78,221,0.13);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+    }
+
+    .pricing-row-card:hover {
+      border-color: var(--light-purple);
+      box-shadow: 0 16px 50px rgba(60,9,108,0.1);
+      transform: translateY(-5px);
+    }
+
+    .pricing-row-header {
+      background: var(--gradient-main);
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pricing-row-header-icon { font-size: 1.6rem; line-height: 1; }
+
+    .pricing-row-header-text {}
+
+    .pricing-row-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .pricing-row-subtitle {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.05em;
+      margin-top: 0.15rem;
+    }
+
+    .pricing-row-body { padding: 0.5rem 1.5rem 1.5rem; background: var(--white); }
+
+    .pricing-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(157,78,221,0.08);
+      gap: 0.5rem;
+    }
+
+    .pricing-row-item:last-child { border-bottom: none; }
+
+    .pricing-row-name {
+      font-size: 0.9rem;
+      color: #555;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .pricing-row-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--vibrant-purple);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pricing-row-price small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.65;
+    }
+
+    @media (max-width: 900px) {
+      .pricing-rows-wrap { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    }
+
+    /* ── SOBRE OS PROCEDIMENTOS ── */
+    .procedures-section { background: var(--bg); }
+
+    .procedures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .procedure-card {
+      background: var(--white);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(157,78,221,0.12);
+      transition: all 0.35s ease;
+    }
+
+    .procedure-card:hover {
+      border-color: var(--light-purple);
+      box-shadow: 0 16px 50px rgba(60,9,108,0.1);
+      transform: translateY(-5px);
+    }
+
+    .procedure-card-top {
+      padding: 2rem 1.75rem 1.5rem;
+    }
+
+    .procedure-icon-wrap {
+      width: 54px; height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--soft-lilac), var(--light-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .procedure-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--deep-purple);
+      margin-bottom: 0.75rem;
+    }
+
+    .procedure-desc {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.85;
+    }
+
+    .procedure-card-footer {
+      border-top: 1px solid rgba(157,78,221,0.1);
+      padding: 1rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .procedure-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .procedure-stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--vibrant-purple);
+    }
+
+    .procedure-stat-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #aaa;
+    }
+
+    .procedure-stat-divider {
+      width: 1px; height: 28px;
+      background: rgba(157,78,221,0.15);
+    }
+
+    @media (max-width: 900px) {
+      .procedures-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    }
+
+    /* ── SERVICE CARDS (TEXT-ONLY) ── */
+    .service-card-text {
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      min-height: 200px;
+    }
+
+    .service-card-text-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .service-card-text-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .service-card-text .service-card-title {
+      font-size: 1.15rem;
+      margin: 0;
+    }
+
+    .service-card-text .service-card-desc {
+      flex: 1;
+    }
+
+    .service-card-text .service-card-footer {
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(157,78,221,0.1);
+      justify-content: flex-start;
+    }
+
+    /* ── PÉS FEATURE CARD ── */
+    .pes-feature-card {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(157,78,221,0.15);
+      box-shadow: 0 12px 50px rgba(60,9,108,0.1);
+    }
+
+    .pes-feature-img {
+      position: relative;
+      min-height: 380px;
+    }
+
+    .pes-feature-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pes-feature-img-badge {
+      position: absolute;
+      top: 1.25rem; left: 1.25rem;
+      background: rgba(255,255,255,0.95);
+      color: var(--deep-purple);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(60,9,108,0.15);
+    }
+
+    .pes-feature-body {
+      background: var(--bg);
+      padding: 2.5rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pes-feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--deep-purple);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .pes-feature-desc {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .pes-feature-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .pes-spec {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.87rem;
+      color: var(--vibrant-purple);
+      font-weight: 500;
+    }
+
+    @media (max-width: 800px) {
+      .pes-feature-card { grid-template-columns: 1fr; }
+      .pes-feature-img { min-height: 260px; }
+    }
+
+    /* ── INSTAGRAM SUBTLE BUTTON ── */
+    .ig-subtle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 2px;
+      transition: all 0.3s;
+    }
+
+    .ig-subtle-btn:hover {
+      color: var(--white);
+      border-bottom-color: rgba(255,255,255,0.7);
+    }
+
+    /* ── SERVICE CARD FOOTER (text-only variant) ── */
+    .service-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    /* CTA STRIP */
+    .services-cta {
+      background: var(--gradient-main);
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .services-cta h2 {
+      color: var(--white);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .services-cta p {
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .addons-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .process-steps::before { display: none; }
+    }
+
+    @media (max-width: 700px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-item.featured { grid-column: span 1; grid-row: span 1; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .addons-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .addons-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-name" style="color:var(--deep-purple)">Liriel Costa</span>
+    <span class="logo-sub" style="color:var(--medium-purple)">Nail Artist</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="services.html" class="active">Serviços</a></li>
+    <li><a href="contact.html">Contato</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav">
+  <a href="index.html">Início</a>
+  <a href="services.html">Serviços</a>
+  <a href="contact.html">Contato</a>
+  <a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Gostaria%20de%20agendar%20um%20horário%20💜"
+     target="_blank" rel="noopener" class="mobile-cta">Agendar Agora</a>
+</div>
+
+<!-- ═══ PAGE HERO ═══ -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="section-tag">✦ Serviços & Portfólio</span>
+    <h1>Meus Serviços</h1>
+    <p>Técnica refinada, produtos premium e um toque de arte em cada detalhe. Conheça tudo o que posso fazer pelas suas unhas.</p>
+    <nav class="page-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Início</a>
+      <span>/</span>
+      <span>Serviços</span>
+    </nav>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-tag">✦ O que Ofereço</span>
+      <h2 class="section-title">Serviços Especializados</h2>
+      <p class="section-subtitle">
+        Cada serviço é realizado com dedicação total, usando os melhores produtos do mercado
+        para garantir durabilidade, beleza e saúde das suas unhas.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 1. Fibra de Vidro -->
+      <div class="service-card reveal delay-1">
+        <div class="service-card-img">
+          <img src="imagens/fibradevidro.jpg" 
+          alt="Fibra de Vidro" />
+          <div class="service-card-img-overlay"></div>
+          <div class="service-icon-badge">💅</div>
+        </div>
+        <div class="service-card-body">
+          <h3 class="service-card-title">Fibra de Vidro</h3>
+          <p class="service-card-desc">
+            Técnica resistente e de longa duração. Resultado ultra fino, leve e com acabamento impecável — beleza sem peso.
+          </p>
+          <div class="service-card-footer">
+            <div class="service-price">
+              <span class="price-from">Valor</span>
+              <span class="price-value">Consulte</span>
+            </div>
+            <div class="service-duration">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              ~2h
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Gel na Tips -->
+      <div class="service-card reveal delay-2">
+        <div class="service-card-img">
+          <img src="imagens/aplicacaodegelnatip.jpg"
+           alt="Gel na Tips" />
+               style="filter:hue-rotate(260deg) saturate(1.2)" />
+          <div class="service-card-img-overlay"></div>
+          <div class="service-icon-badge">✨</div>
+        </div>
+        <div class="service-card-body">
+          <h3 class="service-card-title">Gel na Tips</h3>
+          <p class="service-card-desc">
+            Extensão em tips com gel para o comprimento e formato que você sempre quis. Brilho natural e acabamento profissional.
+          </p>
+          <div class="service-card-footer">
+            <div class="service-price">
+              <span class="price-from">Valor</span>
+              <span class="price-value">Consulte</span>
+            </div>
+            <div class="service-duration">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              ~2h
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Molde F1 -->
+      <div class="service-card reveal delay-3">
+        <div class="service-card-img">
+          <img src="imagens/aplicaçãodemold1.jpg" 
+          alt="Molde F1" />
+             
+               style="filter:hue-rotate(290deg) saturate(1.5) brightness(0.9)" />
+          <div class="service-card-img-overlay"></div>
+          <div class="service-icon-badge">🎨</div>
+        </div>
+        <div class="service-card-body">
+          <h3 class="service-card-title">Molde F1</h3>
+          <p class="service-card-desc">
+            Molde descartável que esculpe a unha diretamente sobre o leito. Extensões personalizadas com resultado extremamente natural.
+          </p>
+          <div class="service-card-footer">
+            <div class="service-price">
+              <span class="price-from">Valor</span>
+              <span class="price-value">Consulte</span>
+            </div>
+            <div class="service-duration">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              ~2h30
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Banho em Gel -->
+      <div class="service-card reveal delay-1">
+        <div class="service-card-img">
+          <img src="imagens/banhoemgel.jpg" 
+          alt="Banho em Gel" />  
+               style="filter:hue-rotate(160deg) saturate(1.3)" />
+          <div class="service-card-img-overlay"></div>
+          <div class="service-icon-badge">💎</div>
+        </div>
+        <div class="service-card-body">
+          <h3 class="service-card-title">Banho em Gel</h3>
+          <p class="service-card-desc">
+            Camada de gel sobre a unha natural para proteger, fortalecer e garantir acabamento brilhante e uniforme de longa duração.
+          </p>
+          <div class="service-card-footer">
+            <div class="service-price">
+              <span class="price-from">Valor</span>
+              <span class="price-value">Consulte</span>
+            </div>
+            <div class="service-duration">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              ~1h
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Manutenção -->
+      <div class="service-card reveal delay-2">
+        <div class="service-card-img">
+          <img src="imagens/manutencaodealongamento.jpg" 
+          alt="Manutenção - Liriel Costa" loading="lazy" />
+               
+               style="filter:saturate(0.7) brightness(1.05)" />
+          <div class="service-card-img-overlay"></div>
+          <div class="service-icon-badge">🔧</div>
+        </div>
+        <div class="service-card-body">
+          <h3 class="service-card-title">Manutenção</h3>
+          <p class="service-card-desc">
+            Disponível para todos os procedimentos. Mantenha suas unhas sempre impecáveis com preenchimento, reparo e renovação do design.
+          </p>
+          <div class="service-card-footer">
+            <div class="service-price">
+              <span class="price-from">Valor</span>
+              <span class="price-value">Consulte</span>
+            </div>
+            <div class="service-duration">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              ~1h
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Blindagem -->
+      <div class="service-card reveal delay-3">
+        <div class="service-card-img">
+          <img src="imagens/blindagem.jpg" 
+          alt="Blindagem" />
+               alt="Blindagem – Liriel Costa" loading="lazy"
+               style="filter:hue-rotate(60deg) saturate(1.1)" />
+          <div class="service-card-img-overlay"></div>
+          <div class="service-icon-badge">🛡️</div>
+        </div>
+        <div class="service-card-body">
+          <h3 class="service-card-title">Blindagem</h3>
+          <p class="service-card-desc">
+            Proteção total para a unha natural. Sela e fortalece a superfície, evitando quebras e lascas com resultado discreto e elegante.
+          </p>
+          <div class="service-card-footer">
+            <div class="service-price">
+              <span class="price-from">Valor</span>
+              <span class="price-value">Consulte</span>
+            </div>
+            <div class="service-duration">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              ~45min
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Esmaltação em Gel nos Pés — com foto -->
+    <div class="pes-feature-card reveal" style="margin-top:2rem">
+      <div class="pes-feature-img">
+        <img  src="imagens/fotodecapapes.jpg" 
+        alt="Esmaltação em Gel nos Pés" 
+        loading="lazy" 
+        style="object-position: center 30%" />
+             
+        <div class="pes-feature-img-badge">🌸 Pés de Luxo</div>
+      </div>
+      <div class="pes-feature-body">
+        <span class="section-tag" style="margin-bottom:0.5rem;display:inline-block">✦ Serviço Especial</span>
+        <h3 class="pes-feature-title">Esmaltação em Gel nos Pés</h3>
+        <p class="pes-feature-desc">
+          Esmalte em gel aplicado nos pés para um resultado brilhante, durável e sem lascar. Muito mais resistente que o esmalte comum — dura semanas impecável, com acabamento de catálogo.
+        </p>
+        <div class="pes-feature-specs">
+          <div class="pes-spec">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--medium-purple)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            ~45 minutos
+          </div>
+          <div class="pes-spec">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--medium-purple)" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            15–30 dias de duração
+          </div>
+          <div class="pes-spec">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--medium-purple)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Seca na hora
+          </div>
+        </div>
+        <a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Quero%20agendar%20uma%20esmaltação%20em%20gel%20nos%20pés%20💜"
+           target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:1.5rem">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar Pés de Luxo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING TABLE ═══ -->
+<section class="pricing-section">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-tag">✦ Investimento</span>
+      <h2 class="section-title">Tabela de Preços</h2>
+      <p class="section-subtitle">
+        Transparência e qualidade em cada procedimento. Valores fixos, sem surpresas.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- APLICAÇÃO -->
+      <div class="pricing-card reveal delay-1">
+        <div class="pricing-card-header">
+          <span class="pricing-card-icon">💅</span>
+          <h3 class="pricing-card-title">Aplicação</h3>
+          <p class="pricing-card-desc">Serviço completo, do zero</p>
+        </div>
+        <ul class="pricing-list">
+          <li class="pricing-item">
+            <span class="pricing-service">Fibra de Vidro</span>
+            <span class="pricing-value">R$ 110<small>,00</small></span>
+          </li>
+          <li class="pricing-item">
+            <span class="pricing-service">Gel na Tips</span>
+            <span class="pricing-value">R$ 95<small>,00</small></span>
+          </li>
+          <li class="pricing-item">
+            <span class="pricing-service">Molde F1</span>
+            <span class="pricing-value">R$ 95<small>,00</small></span>
+          </li>
+          <li class="pricing-item">
+            <span class="pricing-service">Banho de Gel</span>
+            <span class="pricing-value">R$ 70<small>,00</small></span>
+          </li>
+        </ul>
+        <a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Quero%20agendar%20uma%20aplicação%20💜"
+           target="_blank" rel="noopener" class="pricing-cta-btn">
+          Agendar Aplicação
+        </a>
+      </div>
+
+      <!-- MANUTENÇÃO -->
+      <div class="pricing-card pricing-card-featured reveal delay-2">
+        <div class="pricing-featured-badge">Mais Agendado</div>
+        <div class="pricing-card-header">
+          <span class="pricing-card-icon">🔧</span>
+          <h3 class="pricing-card-title">Manutenção</h3>
+          <p class="pricing-card-desc">Recomendada a cada 3 semanas</p>
+        </div>
+        <ul class="pricing-list">
+          <li class="pricing-item">
+            <span class="pricing-service">Fibra de Vidro</span>
+            <span class="pricing-value">R$ 90<small>,00</small></span>
+          </li>
+          <li class="pricing-item">
+            <span class="pricing-service">Gel na Tips</span>
+            <span class="pricing-value">R$ 75<small>,00</small></span>
+          </li>
+          <li class="pricing-item">
+            <span class="pricing-service">Molde F1</span>
+            <span class="pricing-value">R$ 75<small>,00</small></span>
+          </li>
+        </ul>
+        <a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Quero%20agendar%20uma%20manutenção%20💜"
+           target="_blank" rel="noopener" class="pricing-cta-btn">
+          Agendar Manutenção
+        </a>
+      </div>
+
+      <!-- OUTROS -->
+      <div class="pricing-card reveal delay-3">
+        <div class="pricing-card-header">
+          <span class="pricing-card-icon">✨</span>
+          <h3 class="pricing-card-title">Outros Serviços</h3>
+          <p class="pricing-card-desc">Consulte disponibilidade</p>
+        </div>
+        <ul class="pricing-list">
+          <li class="pricing-item">
+            <span class="pricing-service">Blindagem</span>
+            <span class="pricing-value pricing-consult">Consulte</span>
+          </li>
+          <li class="pricing-item">
+            <span class="pricing-service">Esmalt. Gel nos Pés</span>
+            <span class="pricing-value pricing-consult">Consulte</span>
+          </li>
+        </ul>
+        <div class="pricing-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          Valores sob consulta pelo WhatsApp
+        </div>
+        <a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Gostaria%20de%20saber%20mais%20sobre%20os%20seus%20serviços%20💜"
+           target="_blank" rel="noopener" class="pricing-cta-btn">
+          Consultar Preço
+        </a>
+      </div>
+
+    </div>
+
+    <p class="pricing-footer-note reveal">
+      💜 Nail art simples já inclusa na aplicação. Designs avançados e acréscimos possuem valores adicionais — confira abaixo.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ PREÇOS EXTRAS: Pés, Nail Art, Acréscimos ═══ -->
+<section class="pricing-extra-section">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-tag">✦ Tabela Completa</span>
+      <h2 class="section-title">Todos os Serviços & Valores</h2>
+      <p class="section-subtitle">
+        Tudo organizado por categoria para você encontrar exatamente o que precisa.
+      </p>
+    </div>
+
+    <div class="pricing-rows-wrap">
+
+      <!-- PÉS DE LUXO -->
+      <div class="pricing-row-card reveal delay-1">
+        <div class="pricing-row-header">
+          <span class="pricing-row-header-icon">🌸</span>
+          <div class="pricing-row-header-text">
+            <div class="pricing-row-title">Pés de Luxo</div>
+            <div class="pricing-row-subtitle">Beleza e cuidado para os seus pés</div>
+          </div>
+        </div>
+        <div class="pricing-row-body">
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">Esmaltação em gel nos pés</span>
+            <span class="pricing-row-price">R$ 40<small>,00</small></span>
+          </div>
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">Esmaltação em gel + reconstrução</span>
+            <span class="pricing-row-price">R$ 50<small>,00</small></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAIL ART E DECORAÇÃO -->
+      <div class="pricing-row-card reveal delay-2">
+        <div class="pricing-row-header">
+          <span class="pricing-row-header-icon">🎨</span>
+          <div class="pricing-row-header-text">
+            <div class="pricing-row-title">Nail Art & Decoração</div>
+            <div class="pricing-row-subtitle">Por unha decorada</div>
+          </div>
+        </div>
+        <div class="pricing-row-body">
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">Arte intermediária</span>
+            <span class="pricing-row-price">R$ 5<small>,00</small></span>
+          </div>
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">Arte avançada</span>
+            <span class="pricing-row-price">R$ 10<small>,00</small></span>
+          </div>
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">Arte personalizada</span>
+            <span class="pricing-row-price">R$ 15<small>,00</small></span>
+          </div>
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">
+            <span class="pricing-row-price"><small>,</small></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACRÉSCIMOS -->
+      <div class="pricing-row-card reveal delay-3">
+        <div class="pricing-row-header">
+          <span class="pricing-row-header-icon">🔩</span>
+          <div class="pricing-row-header-text">
+            <div class="pricing-row-title">Acréscimos</div>
+            <div class="pricing-row-subtitle">Serviços adicionais</div>
+          </div>
+        </div>
+        <div class="pricing-row-body">
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">Reposição de unha quebrada (na manutenção)</span>
+            <span class="pricing-row-price">R$ 5<small>,00</small></span>
+          </div>
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">Reposição de unha quebrada (fora da manutenção)</span>
+            <span class="pricing-row-price">R$ 10<small>,00</small></span>
+          </div>
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">Remoção para aplicação</span>
+            <span class="pricing-row-price">R$ 20<small>,00</small></span>
+          </div>
+          <div class="pricing-row-item">
+            <span class="pricing-row-name">Remoção simples</span>
+            <span class="pricing-row-price">R$ 30<small>,00</small></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOBRE OS PROCEDIMENTOS ═══ -->
+<section class="procedures-section">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-tag">✦ Saiba Mais</span>
+      <h2 class="section-title">Sobre os Procedimentos</h2>
+      <p class="section-subtitle">
+        Entenda como cada técnica funciona e escolha a melhor opção para o seu estilo de vida.
+      </p>
+    </div>
+
+    <div class="procedures-grid">
+
+      <!-- Esmaltação em Gel -->
+      <div class="procedure-card reveal delay-1">
+        <div class="procedure-card-top">
+          <div class="procedure-icon-wrap">🌟</div>
+          <div class="procedure-name">Esmaltação em Gel</div>
+          <p class="procedure-desc">
+            Esmaltação duradoura de 15 a 30 dias, sem descascar e com brilho intenso. Finalização totalmente seca, permitindo seguir a rotina normalmente após o procedimento.
+          </p>
+        </div>
+        <div class="procedure-card-footer">
+          <div class="procedure-stat">
+            <span class="procedure-stat-val">15–30 dias</span>
+            <span class="procedure-stat-label">Durabilidade</span>
+          </div>
+          <div class="procedure-stat-divider"></div>
+          <div class="procedure-stat">
+            <span class="procedure-stat-val">Sem espera</span>
+            <span class="procedure-stat-label">Seca na hora</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banho de Gel -->
+      <div class="procedure-card reveal delay-2">
+        <div class="procedure-card-top">
+          <div class="procedure-icon-wrap">💎</div>
+          <div class="procedure-name">Banho de Gel</div>
+          <p class="procedure-desc">
+            Camada de proteção que fortalece as unhas naturais, ajudando no crescimento saudável e resistente. Durabilidade média de 15 a 30 dias.
+          </p>
+        </div>
+        <div class="procedure-card-footer">
+          <div class="procedure-stat">
+            <span class="procedure-stat-val">15–30 dias</span>
+            <span class="procedure-stat-label">Durabilidade</span>
+          </div>
+          <div class="procedure-stat-divider"></div>
+          <div class="procedure-stat">
+            <span class="procedure-stat-val">Natural</span>
+            <span class="procedure-stat-label">Sem extensão</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alongamento -->
+      <div class="procedure-card reveal delay-3">
+        <div class="procedure-card-top">
+          <div class="procedure-icon-wrap">✨</div>
+          <div class="procedure-name">Alongamento</div>
+          <p class="procedure-desc">
+            Extensão das unhas com gel, permitindo escolher tamanho e formato. Necessita manutenção a cada 15 a 30 dias para manter a durabilidade e saúde das unhas.
+          </p>
+        </div>
+        <div class="procedure-card-footer">
+          <div class="procedure-stat">
+            <span class="procedure-stat-val">15–30 dias</span>
+            <span class="procedure-stat-label">Entre manut.</span>
+          </div>
+          <div class="procedure-stat-divider"></div>
+          <div class="procedure-stat">
+            <span class="procedure-stat-val">Personalizável</span>
+            <span class="procedure-stat-label">Tamanho & formato</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="addons-section">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-tag">✦ Extras</span>
+      <h2 class="section-title">Adicione Ainda Mais Glamour</h2>
+      <p class="section-subtitle">Personalize ainda mais o seu atendimento com nossos itens adicionais.</p>
+    </div>
+
+    <div class="addons-grid">
+      <div class="addon-card reveal delay-1">
+        <span class="addon-icon">💎</span>
+        <div class="addon-name">Pedrinhas & Strass</div>
+        <div class="addon-price">Consulte</div>
+      </div>
+      <div class="addon-card reveal delay-2">
+        <span class="addon-icon">✨</span>
+        <div class="addon-name">Glitter & Holográfico</div>
+        <div class="addon-price">Consulte</div>
+      </div>
+      <div class="addon-card reveal delay-3">
+        <span class="addon-icon">🌈</span>
+        <div class="addon-name">Efeito Cromado</div>
+        <div class="addon-price">Consulte</div>
+      </div>
+      <div class="addon-card reveal delay-4">
+        <span class="addon-icon">🌸</span>
+        <div class="addon-name">Nail Art Extra (por unha)</div>
+        <div class="addon-price">Consulte</div>
+      </div>
+      <div class="addon-card reveal delay-1">
+        <span class="addon-icon">🦋</span>
+        <div class="addon-name">Foil & Transfer</div>
+        <div class="addon-price">Consulte</div>
+      </div>
+      <div class="addon-card reveal delay-2">
+        <span class="addon-icon">🔮</span>
+        <div class="addon-name">Efeito Cat Eye</div>
+        <div class="addon-price">Consulte</div>
+      </div>
+      <div class="addon-card reveal delay-3">
+        <span class="addon-icon">💐</span>
+        <div class="addon-name">Encapsulamento</div>
+        <div class="addon-price">Consulte</div>
+      </div>
+      <div class="addon-card reveal delay-4">
+        <span class="addon-icon">⭐</span>
+        <div class="addon-name">Hidratação Especial</div>
+        <div class="addon-price">Consulte</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section class="process-section">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-tag">✦ Como Funciona</span>
+      <h2 class="section-title">Do Agendamento à Obra de Arte</h2>
+      <p class="section-subtitle">Um processo simples e descomplicado para você ter a experiência perfeita.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step reveal delay-1">
+        <div class="step-num">1</div>
+        <div class="step-title">Agende pelo WhatsApp</div>
+        <p class="step-desc">Envie uma mensagem diretamente pelo WhatsApp e escolha a data e horário que mais te convém.</p>
+      </div>
+      <div class="process-step reveal delay-2">
+        <div class="step-num">2</div>
+        <div class="step-title">Escolha seu Design</div>
+        <p class="step-desc">Juntas, escolhemos o formato, cor e arte perfeitos para realçar a sua personalidade.</p>
+      </div>
+      <div class="process-step reveal delay-3">
+        <div class="step-num">3</div>
+        <div class="step-title">Transformação</div>
+        <p class="step-desc">Cuide e relaxe enquanto transformo suas unhas com técnica, capricho e muito carinho.</p>
+      </div>
+      <div class="process-step reveal delay-4">
+        <div class="step-num">4</div>
+        <div class="step-title">Arrase!</div>
+        <p class="step-desc">Saia com unhas perfeitas, prontas para arrasar e impressionar em qualquer ocasião.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="services-cta">
+  <div style="max-width:640px;margin:0 auto">
+    <span class="section-tag" style="color:var(--soft-lilac)">✦ Agende Já</span>
+    <h2>Pronta para ter as unhas<br/>dos seus sonhos?</h2>
+    <p>Entre em contato agora pelo WhatsApp e garanta o seu horário. Atendimento exclusivo e personalizado só para você.</p>
+    <a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Vi%20seus%20serviços%20e%20quero%20agendar%20um%20horário%20💜"
+       target="_blank" rel="noopener" class="btn btn-whatsapp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Agendar Agora no WhatsApp
+    </a>
+
+    <!-- Botão Instagram discreto -->
+    <div style="margin-top:1.75rem">
+      <a href="https://www.instagram.com/nailsliriel" target="_blank" rel="noopener" class="ig-subtle-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Ver mais no Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">Liriel Costa</span>
+      <span class="footer-tagline">Nail Artist</span>
+      <p>Transformando unhas em obras de arte com paixão, técnica e muito carinho. Sua personalidade em forma de arte nas unhas.</p>
+      <div class="footer-social" style="margin-top:1.25rem">
+        <a href="https://www.instagram.com/nailsliriel" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=5511911871937" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="services.html">Serviços</a></li>
+        <li><a href="services.html#portfolio">Portfólio</a></li>
+        <li><a href="contact.html">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Procedimentos</h4>
+      <ul>
+        <li><a href="services.html">Fibra de Vidro</a></li>
+        <li><a href="services.html">Gel na Tips</a></li>
+        <li><a href="services.html">Molde F1</a></li>
+        <li><a href="services.html">Banho em Gel</a></li>
+        <li><a href="services.html">Blindagem</a></li>
+        <li><a href="services.html">Gel nos Pés</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Liriel Costa Nail Artist. Todos os direitos reservados.</span>
+    <span>Itaim Paulista · São Paulo, SP</span>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Gostaria%20de%20agendar%20um%20horário%20💜"
+   target="_blank" rel="noopener" class="float-wa" aria-label="Fale pelo WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="script.js"></script>
+<script>
+  // Filter tabs (visual only — extend with real filtering if needed)
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

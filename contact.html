@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato | Liriel Costa – Nail Artist Itaim Paulista SP</title>
+  <meta name="description" content="Entre em contato com Liriel Costa – Nail Artist. Agende pelo WhatsApp, siga no Instagram e TikTok. Itaim Paulista, São Paulo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── CONTACT PAGE ── */
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 10rem 1.5rem 5rem;
+      background: linear-gradient(160deg, var(--deep-purple) 0%, var(--vibrant-purple) 60%, var(--bright-purple) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -30%; right: -15%;
+      width: 50%; height: 130%;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+
+    .page-hero-inner { position: relative; z-index: 1; }
+    .page-hero .section-tag { color: var(--soft-lilac); }
+    .page-hero h1 { color: var(--white); font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+    .page-hero p { color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; }
+
+    .page-breadcrumb {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.5rem; margin-top: 2rem; font-size: 0.82rem; color: rgba(255,255,255,0.5);
+    }
+    .page-breadcrumb a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s; }
+    .page-breadcrumb a:hover { color: var(--soft-lilac); }
+
+    /* SOCIAL LINKS SECTION */
+    .social-links-section { background: var(--white); }
+
+    .social-big-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .social-big-card {
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .social-big-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .social-big-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+    }
+
+    .social-big-card:hover::before { opacity: 1; }
+
+    /* WhatsApp */
+    .social-wa {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: var(--white);
+    }
+
+    .social-wa::before {
+      background: linear-gradient(135deg, #2de073, #1aaa8a);
+    }
+
+    /* Instagram */
+    .social-ig {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: var(--white);
+    }
+
+    .social-ig::before {
+      background: linear-gradient(135deg, #9b49c4, #ff2b2b, #ffc04d);
+    }
+
+    /* TikTok */
+    .social-tt {
+      background: linear-gradient(135deg, #010101, #2d2d2d);
+      color: var(--white);
+    }
+
+    .social-tt::before {
+      background: linear-gradient(135deg, #1a1a1a, #404040);
+    }
+
+    .social-card-icon {
+      width: 72px; height: 72px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    .social-card-icon svg { width: 34px; height: 34px; fill: white; }
+
+    .social-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .social-card-handle {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.05em;
+    }
+
+    .social-card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: var(--white);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      transition: background 0.3s;
+    }
+
+    .social-big-card:hover .social-card-action {
+      background: rgba(255,255,255,0.35);
+    }
+
+    /* CONTACT INFO CARDS */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(157,78,221,0.12);
+      transition: all 0.3s;
+    }
+
+    .info-card:hover {
+      border-color: var(--light-purple);
+      box-shadow: 0 8px 30px rgba(60,9,108,0.1);
+      transform: translateY(-4px);
+    }
+
+    .info-card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .info-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--deep-purple);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-card-value {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .info-card-value a {
+      color: var(--vibrant-purple);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* CONTACT FORM + MAP */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 50px rgba(60,9,108,0.08);
+      border: 1px solid rgba(157,78,221,0.1);
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--deep-purple);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-subtitle {
+      font-size: 0.88rem;
+      color: #888;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--deep-purple);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      border: 2px solid rgba(157,78,221,0.18);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--medium-purple);
+      box-shadow: 0 0 0 4px rgba(157,78,221,0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #bbb;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gradient-main);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(90,24,154,0.4);
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: #aaa;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* Map + Right side */
+    .contact-right { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .map-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(157,78,221,0.15);
+      box-shadow: 0 8px 40px rgba(60,9,108,0.1);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 280px;
+      display: block;
+      border: none;
+    }
+
+    .map-caption {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg);
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      font-weight: 500;
+    }
+
+    .hours-card {
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 1.75rem;
+      border: 1px solid rgba(157,78,221,0.12);
+    }
+
+    .hours-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--deep-purple);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hours-list { list-style: none; }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(157,78,221,0.1);
+      font-size: 0.87rem;
+      color: #666;
+    }
+
+    .hours-list li:last-child { border-bottom: none; }
+
+    .hours-list .day { font-weight: 500; color: var(--text-dark); }
+
+    .hours-badge {
+      font-size: 0.7rem;
+      background: linear-gradient(135deg, var(--light-purple), var(--soft-lilac));
+      color: var(--deep-purple);
+      padding: 0.2rem 0.65rem;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-section { background: var(--bg); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(157,78,221,0.12);
+      transition: all 0.35s;
+      position: relative;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 50px rgba(60,9,108,0.12);
+      border-color: var(--light-purple);
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 1.5rem; right: 1.75rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--soft-lilac);
+      line-height: 1;
+      opacity: 0.5;
+    }
+
+    .stars {
+      color: #FFB800;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: 0.92rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--deep-purple);
+    }
+
+    .author-tag {
+      font-size: 0.75rem;
+      color: #999;
+    }
+
+    /* FINAL CTA */
+    .final-cta {
+      background: var(--gradient-main);
+      padding: 6rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: -40%; left: -20%;
+      width: 50%; height: 180%;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+
+    .final-cta-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+
+    .final-cta h2 { color: var(--white); font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+    .final-cta p { color: rgba(255,255,255,0.82); font-size: 1.05rem; margin-bottom: 2.5rem; line-height: 1.8; }
+
+    .final-cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .social-big-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto 3rem; }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+      .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 1.75rem 1.25rem; }
+      .final-cta-buttons { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-name" style="color:var(--deep-purple)">Liriel Costa</span>
+    <span class="logo-sub" style="color:var(--medium-purple)">Nail Artist</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="services.html">Serviços</a></li>
+    <li><a href="contact.html" class="active">Contato</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav">
+  <a href="index.html">Início</a>
+  <a href="services.html">Serviços</a>
+  <a href="contact.html">Contato</a>
+  <a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Gostaria%20de%20agendar%20um%20horário%20💜"
+     target="_blank" rel="noopener" class="mobile-cta">Agendar Agora</a>
+</div>
+
+<!-- ═══ PAGE HERO ═══ -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="section-tag">✦ Entre em Contato</span>
+    <h1>Fale Comigo</h1>
+    <p>Estou aqui para transformar as suas unhas! Escolha a forma de contato que preferir e vamos conversar.</p>
+    <nav class="page-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Início</a>
+      <span>/</span>
+      <span>Contato</span>
+    </nav>
+  </div>
+</div>
+
+<!-- ═══ SOCIAL LINKS ═══ -->
+<section class="social-links-section">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-tag">✦ Redes Sociais</span>
+      <h2 class="section-title">Me Encontre Online</h2>
+      <p class="section-subtitle">
+        Agende pelo WhatsApp, acompanhe o meu trabalho no Instagram e confira vídeos exclusivos no TikTok!
+      </p>
+    </div>
+
+    <div class="social-big-grid">
+      <!-- WhatsApp -->
+      <a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Gostaria%20de%20agendar%20um%20horário%20💜"
+         target="_blank" rel="noopener"
+         class="social-big-card social-wa reveal delay-1">
+        <div class="social-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div>
+          <div class="social-card-name">WhatsApp</div>
+          <div class="social-card-handle">(11) 9 1187-1 ···</div>
+        </div>
+        <div class="social-card-action">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar Agora
+        </div>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/nailsliriel"
+         target="_blank" rel="noopener"
+         class="social-big-card social-ig reveal delay-2">
+        <div class="social-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <div>
+          <div class="social-card-name">Instagram</div>
+          <div class="social-card-handle">@nailsliriel</div>
+        </div>
+        <div class="social-card-action">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          Seguir no Instagram
+        </div>
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@nailsliriel"
+         target="_blank" rel="noopener"
+         class="social-big-card social-tt reveal delay-3">
+        <div class="social-card-icon">
+          <svg viewBox="0 0 24 24"><path fill="white" d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.41a8.16 8.16 0 004.77 1.52V7.5a4.85 4.85 0 01-1-.81z"/></svg>
+        </div>
+        <div>
+          <div class="social-card-name">TikTok</div>
+          <div class="social-card-handle">@nailsliriel</div>
+        </div>
+        <div class="social-card-action">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          Ver no TikTok
+        </div>
+      </a>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="info-grid">
+      <div class="info-card reveal delay-1">
+        <span class="info-card-icon">📍</span>
+        <div class="info-card-title">Localização</div>
+        <div class="info-card-value">Itaim Paulista<br/>São Paulo – SP</div>
+      </div>
+      <div class="info-card reveal delay-2">
+        <span class="info-card-icon">📱</span>
+        <div class="info-card-title">WhatsApp</div>
+        <div class="info-card-value">
+          <a href="https://api.whatsapp.com/send?phone=5511911871937" target="_blank" rel="noopener">(11) 9 1187-1 ···</a>
+        </div>
+      </div>
+      <div class="info-card reveal delay-3">
+        <span class="info-card-icon">📸</span>
+        <div class="info-card-title">Instagram</div>
+        <div class="info-card-value">
+          <a href="https://www.instagram.com/nailsliriel" target="_blank" rel="noopener">@nailsliriel</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form + Map -->
+    <div class="contact-layout">
+      <!-- FORM -->
+      <div class="contact-form-wrap reveal-left">
+        <h2 class="form-title">Envie uma Mensagem</h2>
+        <p class="form-subtitle">Preencha o formulário abaixo. Vou te responder pelo WhatsApp o mais rápido possível!</p>
+
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="cf-name">Seu Nome</label>
+            <input type="text" id="cf-name" placeholder="Como devo te chamar?" required />
+          </div>
+          <div class="form-group">
+            <label for="cf-phone">WhatsApp / Telefone</label>
+            <input type="tel" id="cf-phone" placeholder="(11) 9 0000-0000" required />
+          </div>
+          <div class="form-group">
+            <label for="cf-service">Serviço de Interesse</label>
+            <select id="cf-service">
+              <option value="">Selecione um serviço...</option>
+              <option>Unhas de Gel</option>
+              <option>Extensão de Unhas</option>
+              <option>Nail Art Personalizada</option>
+              <option>Pedicure Completa</option>
+              <option>Manutenção de Gel</option>
+              <option>Remoção & Tratamento</option>
+              <option>Pacote Completo (Mãos + Pés)</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cf-msg">Sua Mensagem</label>
+            <textarea id="cf-msg" placeholder="Conte mais sobre o que deseja — cor, design, ocasião especial... 💜" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enviar pelo WhatsApp
+          </button>
+          <p class="form-note">Você será redirecionada para o WhatsApp com sua mensagem preenchida automaticamente.</p>
+        </form>
+      </div>
+
+      <!-- RIGHT: Map + Hours -->
+      <div class="contact-right reveal-right">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3659.6093551428!2d-46.4338!3d-23.4832!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cef4c3e0b37e45%3A0x1234567890abcdef!2sItaim%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Localização Liriel Costa Nail Artist - Itaim Paulista SP">
+          </iframe>
+          <div class="map-caption">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--vibrant-purple)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Itaim Paulista · São Paulo, SP
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <h3 class="hours-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--vibrant-purple)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Horários de Atendimento
+          </h3>
+          <ul class="hours-list">
+            <li>
+              <span class="day">Segunda – Sexta</span>
+              <span>09h – 20h</span>
+            </li>
+            <li>
+              <span class="day">Sábado</span>
+              <span>08h – 17h</span>
+            </li>
+            <li>
+              <span class="day">Domingo</span>
+              <span>Sob consulta</span>
+            </li>
+            <li>
+              <span class="day">Feriados</span>
+              <span>Sob consulta</span>
+            </li>
+          </ul>
+          <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(157,78,221,0.1)">
+            <p style="font-size:0.82rem;color:#888;line-height:1.6">
+              Agendamentos sujeitos à disponibilidade. Confirme seu horário pelo WhatsApp para garantir sua vaga!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-tag">✦ Depoimentos</span>
+      <h2 class="section-title">O Que Minhas Clientes Dizem</h2>
+      <p class="section-subtitle">Nada me deixa mais feliz do que ver minhas clientes arrasando por aí!</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Liriel é incrível! Fiz extensão com nail art e ficou melhor do que eu imaginava. Super cuidadosa, caprichosa e atenciosa. Não troco por nada!"
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Amanda Silva</div>
+            <div class="author-tag">Cliente há 2 anos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "As melhores unhas de gel que já fiz! Durou mais de 3 semanas sem lascar nada. O atendimento dela é impecável, muito profissional e carinhosa."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">J</div>
+          <div>
+            <div class="author-name">Juliana Ferreira</div>
+            <div class="author-tag">Cliente há 1 ano</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal delay-3">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Fiz nail art para o meu casamento e foi um sonho! A Liriel entendeu exatamente o que eu queria e entregou muito além. Recomendo demais!"
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">C</div>
+          <div>
+            <div class="author-name">Carolina Mendes</div>
+            <div class="author-tag">Noiva especial ✨</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <span class="section-tag" style="color:var(--soft-lilac)">✦ Sua vez!</span>
+    <h2>Pronta para arrasar<br/>com unhas perfeitas?</h2>
+    <p>
+      Agende agora pelo WhatsApp, me siga no Instagram para mais inspirações
+      ou envie uma mensagem pelo formulário. Estou te esperando! 💜
+    </p>
+    <div class="final-cta-buttons">
+      <a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Gostaria%20de%20agendar%20um%20horário%20💜"
+         target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+      <a href="https://www.instagram.com/nailsliriel" target="_blank" rel="noopener" class="btn btn-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#833ab4"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Ver Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">Liriel Costa</span>
+      <span class="footer-tagline">Nail Artist</span>
+      <p>Transformando unhas em obras de arte com paixão, técnica e muito carinho. Sua personalidade em forma de arte nas unhas.</p>
+      <div class="footer-social" style="margin-top:1.25rem">
+        <a href="https://www.instagram.com/nailsliriel" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=5511911871937" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@nailsliriel" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.41a8.16 8.16 0 004.77 1.52V7.5a4.85 4.85 0 01-1-.81z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="services.html">Serviços</a></li>
+        <li><a href="services.html#portfolio">Portfólio</a></li>
+        <li><a href="contact.html">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Procedimentos</h4>
+      <ul>
+        <li><a href="services.html">Fibra de Vidro</a></li>
+        <li><a href="services.html">Gel na Tips</a></li>
+        <li><a href="services.html">Molde F1</a></li>
+        <li><a href="services.html">Banho em Gel</a></li>
+        <li><a href="services.html">Blindagem</a></li>
+        <li><a href="services.html">Gel nos Pés</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Liriel Costa Nail Artist. Todos os direitos reservados.</span>
+    <span>Itaim Paulista · São Paulo, SP</span>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://api.whatsapp.com/send?phone=5511911871937&text=Olá%20Liriel!%20Gostaria%20de%20agendar%20um%20horário%20💜"
+   target="_blank" rel="noopener" class="float-wa" aria-label="Fale pelo WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
